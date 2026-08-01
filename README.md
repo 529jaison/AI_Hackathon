@@ -1,4 +1,4 @@
-# Modernization Progress Dashboard
+# AI_Hackathon - Modernization Progress Dashboard
 
 Prototype dashboard for modernization progress, risk heatmaps, dependency insights, KPI tracking, and alerts.
 
