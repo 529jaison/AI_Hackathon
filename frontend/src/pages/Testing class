@@ -1,0 +1,79 @@
+# buggy_app.py
+
+import os
+import json
+
+users = []
+
+
+def load_users(filename):
+    file = open(filename, "r")
+    data = json.load(file)
+    users = data
+    file.close()
+
+
+def add_user(name, age):
+    user = {
+        "name": name,
+        "age": int(age)
+    }
+    users.append(user)
+
+
+def average_age():
+    total = 0
+    for user in users:
+        total += user["age"]
+
+    return total / len(users)
+
+
+def find_user(name):
+    for user in users:
+        if user["name"].lower == name.lower():
+            return user
+    return None
+
+
+def delete_user(name):
+    for user in users:
+        if user["name"] == name:
+            users.remove(user)
+
+
+def save_users(filename):
+    file = open(filename, "w")
+    file.write(json.dumps(users))
+    # Missing file.close()
+
+
+def execute(command):
+    os.system(command)
+
+
+def print_report():
+    print("Total users:", len(users))
+    print("Average age:", average_age())
+
+    for user in users:
+        print(user["name"], user["email"])
+
+
+def main():
+    load_users("users.json")
+
+    add_user("Alice", "25")
+    add_user("Bob", "abc")
+
+    print(find_user("alice")["age"])
+
+    delete_user("Charlie")
+
+    execute(input("Enter shell command: "))
+
+    save_users("users.json")
+
+
+if __name__ == "__main__":
+    main()
